@@ -1,0 +1,35 @@
+# render.yaml - Blueprint de Render para la API de ORIZEN
+# Construye la imagen con el Dockerfile del repo. El CMD del Dockerfile
+# aplica las migraciones (alembic) y arranca uvicorn en el puerto $PORT.
+services:
+  - type: web
+    name: orizen-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Usa PostgreSQL (Neon) en vez de SQLite
+      - key: DB_TYPE
+        value: "postgres"
+      # URL de Neon: se pega a mano en el dashboard (config.py la adapta a asyncpg)
+      - key: POSTGRES_URL
+        sync: false
+      # Clave para firmar los JWT: Render la genera sola (más de 32 caracteres)
+      - key: SECRET_KEY
+        generateValue: true
+      # Email del primer administrador (se crea si no hay usuarios)
+      - key: FIRST_ADMIN_EMAIL
+        value: "admin@orizen.com"
+      # Contraseña del primer administrador: se pega a mano (mínimo 8 caracteres)
+      - key: FIRST_ADMIN_PASSWORD
+        sync: false
+      # Orígenes del frontend permitidos, como lista JSON.
+      # Ej.: ["https://orizen-frontend.onrender.com"]
+      - key: CORS_ORIGINS
+        sync: false
+      # Zona horaria del negocio (pedidos de hoy y reportes por día)
+      - key: TIMEZONE
+        value: "America/Bogota"
