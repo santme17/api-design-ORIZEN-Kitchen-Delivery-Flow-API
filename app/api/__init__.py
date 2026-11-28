@@ -1,0 +1,68 @@
+# app/api/__init__.py
+from app.api.deps import (
+    AdminOCajero,
+    AdminOCocina,
+    AuthServiceDep,
+    ClienteRepoDep,
+    ClienteServiceDep,
+    CronometroProcesoRepoDep,
+    CronometroProcesoServiceDep,
+    EquipoOperativo,
+    EstadoPedidoRepoDep,
+    EstadoPedidoServiceDep,
+    ItemPedidoRepoDep,
+    ItemPedidoServiceDep,
+    LimitQuery,
+    NotificadorDep,
+    PedidoRepoDep,
+    PedidoServiceDep,
+    ProductoRepoDep,
+    ProductoServiceDep,
+    RepartidorRepoDep,
+    RepartidorServiceDep,
+    ReporteServiceDep,
+    SessionDep,
+    SkipQuery,
+    SoloAdmin,
+    UsuarioActualDep,
+    UsuarioRepoDep,
+    UsuarioServiceDep,
+    requiere_roles,
+)
+
+__all__ = [
+    # Nivel 1: sesión
+    "SessionDep",
+    # Nivel 2: repositorios
+    "ClienteRepoDep",
+    "CronometroProcesoRepoDep",
+    "EstadoPedidoRepoDep",
+    "ItemPedidoRepoDep",
+    "PedidoRepoDep",
+    "ProductoRepoDep",
+    "RepartidorRepoDep",
+    "UsuarioRepoDep",
+    # Nivel 3: servicios
+    "AuthServiceDep",
+    "ClienteServiceDep",
+    "CronometroProcesoServiceDep",
+    "EstadoPedidoServiceDep",
+    "ItemPedidoServiceDep",
+    "PedidoServiceDep",
+    "ProductoServiceDep",
+    "RepartidorServiceDep",
+    "ReporteServiceDep",
+    "UsuarioServiceDep",
+    # Nivel 4: usuario autenticado y roles
+    "UsuarioActualDep",
+    "requiere_roles",
+    "SoloAdmin",
+    "AdminOCajero",
+    "AdminOCocina",
+    "EquipoOperativo",
+    # Tiempo real
+    "NotificadorDep",
+    # Paginación
+    "SkipQuery",
+    "LimitQuery",
+]
