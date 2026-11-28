@@ -65,6 +65,22 @@ pytest -q
 
 GitHub Actions corre las pruebas y las migraciones en cada PR hacia `develop` y `main`.
 
+### Despliegue en Render
+
+El archivo `render.yaml` define la API como Web Service con Docker (usa el `Dockerfile`, que aplica las migraciones y arranca en `$PORT`).
+
+1. En Render: **New > Blueprint**, elige este repo y Render lee el `render.yaml` (rama `main`).
+2. Pega a mano las variables marcadas como secretas:
+   - `POSTGRES_URL`: la URL normal de Neon (`postgresql://...?sslmode=require&channel_binding=require`); `config.py` ya la adapta a `asyncpg`.
+   - `FIRST_ADMIN_PASSWORD`: contraseña del admin (mínimo 8 caracteres).
+   - `CORS_ORIGINS`: lista JSON con el dominio del frontend, ej. `["https://orizen-frontend.onrender.com"]`.
+3. `SECRET_KEY` la genera Render sola; el resto de variables ya vienen en el `render.yaml`.
+4. Datos de demo: el plan free de Render no tiene shell, así que se cargan desde local con el `.env` apuntando a Neon (`DB_TYPE="postgres"` y la misma `POSTGRES_URL`):
+
+```bash
+python -m app.seed
+```
+
 ## Video de Presentación
 
 - Enlace al video de presentación (máx. 5 minutos): [Ver video en YouTube](https://www.youtube.com/watch?v=SOTZqKKSSVw)
